@@ -1,0 +1,239 @@
+*
+{
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    box-sizing: border-box;
+    
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-image: url("https://images8.alphacoders.com/723/723290.jpg");
+  font-size: 1.2rem;
+  font-family: "Quicksand", sans-serif;
+  
+}
+
+
+header, footer {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+    align-items: center;
+    padding: 1rem;
+    background-color: black;
+    color: white;
+    gap: 1rem;
+    
+}
+footer > div > a > img {
+  width: 30px;
+  
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all ease 0.3s;
+}
+a:hover {
+    color: chocolate;
+    scale: 110%;
+    }
+.dropbtn {
+  background-color: black;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  
+  transition: all ease 0.3s;
+}
+
+
+.dropbtn:hover, .dropbtn:focus {
+  background-color: chocolate;
+}
+
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+
+.dropdown-content a:hover {background-color: #ddd;}
+
+
+.show {display:block;}
+
+    .lang-btn {
+      margin-left: auto;
+      
+      padding: 5px 10px;
+      border: 1px solid #333;
+      border-radius: 5px;
+      background: #eee;
+    }
+main
+{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    flex: 1;
+    padding: 1rem;
+    gap: 1rem;
+}
+section
+{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    
+    border-radius: 2%;
+    width: 45%;
+    min-width: 300px;
+    gap: 1rem;
+    /* From https://css.glass */
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+section > .card 
+{
+  width: 30%;
+  min-width: 200px;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  padding: 1rem;
+  text-align: center;
+  
+}
+section > div > img
+{
+  width: 90%;
+  min-width: 50px;
+}
+.row
+{
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: center;
+}
+.level
+{
+  border: 1px solid black;
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+  min-width: 20px;
+  min-height: 20px;
+}
+.filled
+{
+  background-color: chocolate;
+}
+
+    
+
+    .accordion {
+      max-width: 800px;
+      margin: auto;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      
+    }
+
+    .accordion-item {
+      border-top: 1px solid #ddd;
+    }
+
+    .accordion-header {
+      background: #eee;
+      padding: 15px;
+      
+      font-weight: bold;
+      user-select: none;
+      transition: background 0.3s;
+    }
+
+    .accordion-header:hover {
+      background: #ddd;
+    }
+
+    .accordion-content {
+      max-height: 0;              
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s;
+      padding: 0 15px;            
+    }
+
+    .accordion-content.open {
+      max-height: 200px;         
+      padding: 15px;
+    }
+
+#welcome {
+  width: 100%;
+  text-align: center;
+  font-size: 3rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #1dd1a1, #54a0ff);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientAnimation 10s ease infinite;
+  transition: transform 0.3s;
+  
+}
+
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+@media (width <= 1042px) {
+  section { width: 100%; }
+}
+/* Базовый курсор для всего сайта */
+body {
+  cursor: url("https://img.pokemondb.net/sprites/diamond-pearl/normal/raichu-f.png") 0 0, auto;
+}
+
+/* Для интерактивных элементов — "shiny" */
+a, button, .accordion-header, .lang-btn {
+  cursor: url("https://img.pokemondb.net/sprites/diamond-pearl/shiny/raichu-f.png") 0 0, pointer !important;
+}

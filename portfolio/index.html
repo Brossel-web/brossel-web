@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Переключение языка</title>
+  <link rel="stylesheet" href="assets/css/index.css">
+  <style>
+    
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #loader img {
+      width: 100px;
+      animation: spin 2s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.2); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    
+    body > header, body > main, body > footer {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    
+    @keyframes blinkIn {
+      0% { opacity: 0; }
+      25% { opacity: 1; }
+      50% { opacity: 0; }
+      75% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    .show-block {
+      visibility: visible;
+      animation: blinkIn 1s ease;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+  </style>
+</head>
+<body>
+  
+  <div id="loader">
+    <img src="https://img.pokemondb.net/sprites/diamond-pearl/normal/raichu.png" alt="Loading...">
+  </div>
+
+  <header>
+    
+    <div class="dropdown">
+      <button onclick="toggleDropdown()" class="dropbtn" id="examplesBtn">Примеры работ</button>
+      <div id="myDropdown" class="dropdown-content">
+        <a id="news" href="https://yambler.ru/">Новостной портал vanilla PHP</a>
+        <a id="shop" href="https://diploma.yambler.ru/">Интернет магазин Laravel</a>
+        <a id="landing" href="smash.html">Тестовый лендинг</a>
+        <a id="portfolio" href="https://brossel331.github.io/">Старое портфолио</a>
+      </div>
+    </div>
+    <button class="lang-btn" onclick="switchLang()">EN</button>
+  </header>
+
+  <main>
+    <h1 id="welcome" title="Привет! Рад тебя видеть!">Добро пожаловать! Я Brossel.</h1>
+
+    <section style="align-items: baseline;">
+      <h1 id="aboutTitle">Общая информация</h1>
+      <img src="assets/img/web.png" style="width: 100%; border-radius: 2%;">
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header" id="who">Кто я?</div>
+          <div class="accordion-content">
+            <p id="whoText">Я являюсь начинающим fullstack веб-разработчиком.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" id="exp">Какой у меня опыт работы?</div>
+          <div class="accordion-content">
+            <p id="expText">Имею 2-х летний опыт вёрстки адаптивных веб-сайтов, а также последний год активно занимаюсь разработками ИС, с которыми Вы можете ознакомиться выше.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" id="tech">Используемые технологии?</div>
+          <div class="accordion-content">
+            <p id="techText">Справа представлены уровни знания используемых мною технологий. В основном для разработки ИС, я отдаю предпочтение: HTML+CSS (без фреймворков), PHP (Vanilla или Laravel), JS + AJAX, SQL.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h1 id="skills" style="width: 100%;">В той или иной мере владею этими технологиями:</h1>
+
+      <div class="card">
+        <img src="assets/img/css-3.png">
+        <div class="row">
+          <p class="level-label">Уровень:</p>
+          <div class="level filled"></div>
+          <div class="level filled"></div>
+          <div class="level filled"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="assets/img/html-5.png">
+        <div class="row">
+          <p class="level-label">Уровень:</p>
+          <div class="level filled"></div>
+          <div class="level filled"></div>
+          <div class="level filled"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="assets/img/js.png">
+        <div class="row">
+          <p class="level-label">Уровень:</p>
+          <div class="level filled"></div>
+          <div class="level"></div>
+          <div class="level"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="assets/img/php.png">
+        <div class="row">
+          <p class="level-label">Уровень:</p>
+          <div class="level filled"></div>
+          <div class="level filled"></div>
+          <div class="level"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="assets/img/python.png">
+        <div class="row">
+          <p class="level-label">Уровень:</p>
+          <div class="level filled"></div>
+          <div class="level"></div>
+          <div class="level"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="assets/img/sql-server.png">
+        <div class="row">
+          <p class="level-label">Уровень:</p>
+          <div class="level filled"></div>
+          <div class="level filled"></div>
+          <div class="level"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footer">hosted on yambler.ru</p>
+    <div class="row">
+      <a href="https://discord.com/users/568111328321994767"><img src="assets/img/discord.png"></a>
+      <a href="https://t.me/brossel"><img src="assets/img/telegram.png"></a>
+      <a href="https://vk.com/ect_official"><img src="assets/img/vk.png"></a>
+    </div>
+  </footer>
+
+  <script>
+    
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const loader = document.getElementById("loader");
+        loader.style.opacity = "0";
+        loader.style.visibility = "hidden";
+
+        setTimeout(() => {
+          document.querySelector("header").classList.add("show-block");
+          setTimeout(() => {
+            document.querySelector("main").classList.add("show-block");
+            setTimeout(() => {
+              document.querySelector("footer").classList.add("show-block");
+            }, 500);
+          }, 500);
+        }, 500);
+      }, 2000);
+    });
+
+    
+    const headers = document.querySelectorAll(".accordion-header");
+    headers.forEach(header => {
+      header.addEventListener("click", () => {
+        const content = header.nextElementSibling;
+        content.classList.toggle("open");
+      });
+    });
+
+    
+    const translations = {
+      ru: {
+        
+        examplesBtn: "Примеры работ",
+        news: "Новостной портал vanilla PHP",
+        shop: "Интернет магазин Laravel",
+        landing: "Тестовый лендинг",
+        langBtn: "EN",
+
+        welcome: "Добро пожаловать! Я Brossel.",
+        welcomeTitle: "Привет! Рад тебя видеть!",
+
+        aboutTitle: "Общая информация",
+        who: "Кто я?",
+        whoText: "Я являюсь начинающим fullstack веб-разработчиком.",
+        exp: "Какой у меня опыт работы?",
+        expText: "Имею 2-х летний опыт вёрстки адаптивных веб-сайтов, а также последний год активно занимаюсь разработками ИС, с которыми Вы можете ознакомиться выше.",
+        tech: "Используемые технологии?",
+        techText: "Справа представлены уровни знания используемых мною технологий. В основном для разработки ИС, я отдаю предпочтение: HTML+CSS (без фреймворков), PHP (Vanilla или Laravel), JS + AJAX, SQL.",
+
+        skills: "В той или иной мере владею этими технологиями:",
+        level: "Уровень:",
+        portfolio: "Старое портфолио",
+
+        footer: "hosted on yambler.ru"
+      },
+      en: {
+        
+        examplesBtn: "Projects",
+        news: "News portal (vanilla PHP)",
+        shop: "Online shop (Laravel)",
+        landing: "Test landing page",
+        langBtn: "RU",
+
+        welcome: "Welcome! I’m Brossel.",
+        welcomeTitle: "Hi! Glad to see you!",
+
+        aboutTitle: "General Information",
+        who: "Who am I?",
+        whoText: "I am a beginner fullstack web developer.",
+        exp: "What is my work experience?",
+        expText: "I have 2 years of experience in adaptive website layout, and for the past year I have been actively developing information systems, which you can check out above.",
+        tech: "Technologies I use?",
+        techText: "On the right you can see my proficiency levels. For IS development, I mainly prefer: HTML+CSS (without frameworks), PHP (Vanilla or Laravel), JS + AJAX, SQL.",
+
+        skills: "To some extent I work with these technologies:",
+        level: "Level:",
+        portfolio: "Old portfolio",
+
+        footer: "hosted on yambler.ru"
+      }
+    };
+
+    let currentLang = "ru";
+    function switchLang() {
+      currentLang = currentLang === "ru" ? "en" : "ru";
+
+      
+      document.getElementById("examplesBtn").textContent = translations[currentLang].examplesBtn;
+      document.getElementById("news").textContent = translations[currentLang].news;
+      document.getElementById("shop").textContent = translations[currentLang].shop;
+      document.getElementById("landing").textContent = translations[currentLang].landing;
+      document.querySelector(".lang-btn").textContent = translations[currentLang].langBtn;
+
+      document.getElementById("welcome").textContent = translations[currentLang].welcome;
+      document.getElementById("welcome").title = translations[currentLang].welcomeTitle;
+
+      document.getElementById("aboutTitle").textContent = translations[currentLang].aboutTitle;
+      document.getElementById("who").textContent = translations[currentLang].who;
+      document.getElementById("whoText").textContent = translations[currentLang].whoText;
+      document.getElementById("exp").textContent = translations[currentLang].exp;
+      document.getElementById("expText").textContent = translations[currentLang].expText;
+      document.getElementById("tech").textContent = translations[currentLang].tech;
+      document.getElementById("techText").textContent = translations[currentLang].techText;
+
+      document.getElementById("skills").textContent = translations[currentLang].skills;
+      document.getElementById("portfolio").textContent = translations[currentLang].portfolio;
+      document.querySelectorAll(".level-label").forEach(el => {
+        el.textContent = translations[currentLang].level;
+      });
+
+      document.getElementById("footer").textContent = translations[currentLang].footer;
+    }
+
+    
+    function toggleDropdown() {
+      document.getElementById("myDropdown").classList.toggle("show");
+    }
+    window.onclick = function(event) {
+      if (!event.target.matches('.dropbtn')) {
+        var dropdowns = document.getElementsByClassName("dropdown-content");
+        for (let i = 0; i < dropdowns.length; i++) {
+          if (dropdowns[i].classList.contains('show')) {
+            dropdowns[i].classList.remove('show');
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

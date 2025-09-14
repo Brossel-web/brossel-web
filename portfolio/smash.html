@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сайт русскоязычного комьюнити Smash Bros</title>
+    <link rel="stylesheet" href="assets/css/index2.css">
+</head>
+<body>
+    <header>
+        
+    <a href="###">Главная</a>
+    <a href="###">Поиск VOD</a>
+    <a href="###">Хронология турниров</a>
+    <a href="###">Профили игроков</a>
+    <a href="###">Дорожная карта</a>
+    <a href="###">Сходки в Вашем регионе</a>
+    <a href="###">Обратная связь</a>
+    
+    </header>
+    
+    <main>
+        <section style="padding: 1rem;">
+            <article>
+                <div><p style="width: 70%; border-radius: 30px 0 30px 30px; background-color: #383838; color: white; padding: 1rem; "><strong style="font-size: 1.2rem;">Эй, ты! Да, именно ты!</strong><br>
+                Благодарен создателям сайта за проделанный труд и хочешь помочь проекту деньгами? Не стесняйся - отправь донат по одной из ссылок ниже! Средства пойдут на призовые для турниров и оплату хостинга! В течении суток авторы сайта постараются занести информацию о твоём донате в спиок ниже.
+            </p>
+            <img src="assets/img/43254632543t.png" style="width: 20%; min-width: 100px;" class="responsive">
+        </div>
+        <div class="money">
+            <a href="###">Переводом</a>
+            <a href="###">Boosty</a>
+            <a href="###">ЮМани</a>
+        </div>
+        <div>
+            <div>
+                <h1>Последние донаты!</h1>
+                <p>Информация не найдена.</p>
+            </div>
+            <div>
+                <h1>Самые крупные донаты!</h1>
+                <p>Информация не найдена.</p>
+            </div>
+            
+        </div>
+            </article>
+            <article>
+                <img src="assets/img/smashrulogo_v1_nob.png" style="width: 100%; min-width: 300px;">
+                <img src="assets/img/5345434234_1300_nob.png" style="width: 100%; min-width: 300px;">
+            </article>
+            <article>
+                <p style="text-align: center;">Скоро тут будет статистика</p>
+            </article>
+        </section>
+        <section style="background-color: black; color: white; padding: 1rem; margin-top: 1rem;" class="black">
+            <p class="strong">Сайт русскоязычного сообщества фанатов серии игр Smash Bros.</p>
+            <a href="###">Оригинальный сайт</a>
+            <a href="###">Сервер SSB Vault</a>
+            <a href="###">ТГ-группа SSB Vault X</a>
+            <a href="###">Паблик CSM</a>
+            <a href="###">Паблик NMS</a>
+            <a href="###">Паблик MONA (Smash NSK)</a>
+            <a href="###">Карта игроков СНГ</a>
+            <a href="###">Карта игроков (Европа, вне СНГ)</a>
+            <a href="###">Что-то там</a>
+            <div>
+                <p class="strong">Актуальный онлайн-ранкинг</p>
+                <iframe width="100%" height="500px" frameborder="0" allowfullscreen="" src="https://braacket.com/league/ssbvault/ranking/E00BF6E6-209E-4DCB-845A-B2819AFE75FF?rows=20&amp;cols=&amp;page=1&amp;page_cols=1&amp;game_character=&amp;country=&amp;search=&amp;embed=1"></iframe>
+            </div>
+            <div>
+                <p class="strong">Актуальный оффлайн-ранкинг</p>
+                <iframe width="100%" height="500px" frameborder="0" allowfullscreen="" src="https://braacket.com/league/super-smash-bros-vault-offline/ranking/3FC93527-CB1D-4B8E-A8EA-A2B6AB259CA1?rows=50&amp;cols=&amp;page=1&amp;page_cols=1&amp;game_character=&amp;country=&amp;search=&amp;embed=1"></iframe>
+            </div>
+            <p class="strong">В Smash Bros играют по всей России!</p>
+            
+
+                <div class="slider">
+    <div class="slides">
+      <img src="assets/img/mscroll_v1_1.jpg" alt="">
+      <img src="assets/img/mscroll_v1_7.jpg" alt="">
+      <img src="assets/img/mscroll_v1_10.jpg" alt="">
+      <img src="assets/img/mscroll_v1_13.jpg" alt="">
+      <img src="assets/img/mscroll_v1_14.jpg" alt="">
+      <img src="assets/img/mscroll_v1_15.jpg" alt="">
+      <img src="assets/img/mscroll_v1_16.jpg" alt="">
+      <img src="assets/img/mscroll_v1_18.jpg" alt="">
+      <img src="assets/img/mscroll_v1_20.jpg" alt="">
+      <img src="assets/img/mscroll_v1_25.jpg" alt="">
+      <img src="assets/img/mscroll_v1_26.jpg" alt="">
+      <img src="assets/img/mscroll_v1_28.jpg" alt="">
+    </div>
+    <div class="dots"></div>
+  </div>
+
+  <script>
+    const slides = document.querySelector(".slides");
+    const images = document.querySelectorAll(".slides img");
+    const dotsContainer = document.querySelector(".dots");
+
+    let index = 0;
+
+    // Создаем точки
+    images.forEach((_, i) => {
+      const dot = document.createElement("div");
+      dot.classList.add("dot");
+      if (i === 0) dot.classList.add("active");
+      dot.addEventListener("click", () => {
+        index = i;
+        updateSlider();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll(".dot");
+
+    function updateSlider() {
+      slides.style.transform = `translateX(${-index * 100}%)`;
+      dots.forEach(d => d.classList.remove("active"));
+      dots[index].classList.add("active");
+    }
+
+    function autoSlide() {
+      index = (index + 1) % images.length;
+      updateSlider();
+    }
+
+    setInterval(autoSlide, 3000); // каждые 3 сек
+  </script>
+
+        </section>
+        
+    </main>
+    <footer>
+        <div class="wrapper">
+            <button class="btn" id="toggle">Инфо ➤</button>
+            <div class="dropdown" id="drop">
+            Серия игр Super Smash Bros. принадлежит Nintendo. Создатели сайта не связаны с Nintendo.
+            </div>
+        </div>
+        <p>2016-2019, 2025 smashbros.ru</p>
+
+        <script>
+        const btn = document.getElementById("toggle");
+        const drop = document.getElementById("drop");
+
+        btn.addEventListener("click", ()=>{
+            drop.classList.toggle("open");
+        });
+
+        // клик вне — закрыть
+        document.addEventListener("click", e=>{
+            if(!e.target.closest(".wrapper")){
+            drop.classList.remove("open");
+            }
+        });
+        </script>
+    </footer>
+</body>
+</html>
